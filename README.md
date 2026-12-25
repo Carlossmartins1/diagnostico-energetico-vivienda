@@ -17,6 +17,17 @@ Es el ejemplo completo del servicio **"Diagnóstico energético con datos"**: el
 
 > Los datos reales no están en este repositorio. Los notebooks, el informe de ejemplo y el cuadro de mando se ejecutan con **datos sintéticos** que tienen la misma estructura, así que sus cifras no coinciden con las de arriba (ver *Datos y privacidad*).
 
+## Galería
+
+Gráficos generados con los datos sintéticos del repositorio.
+
+| | |
+|---|---|
+| ![Tarifa indexada frente al mercado](informe/figuras_sintetico/03_indexada_vs_omie.png) | ![Evolución del precio de la luz](informe/figuras_sintetico/01_luz_precio.png) |
+| La tarifa indexada frente al precio del mercado mayorista (OMIE) | Precio de la energía, peajes y coste total por kWh |
+| ![Coste anual con cada tarifa](informe/figuras_sintetico/03_escenarios_luz.png) | ![Autoconsumo solar](informe/figuras_sintetico/04_solar_perfil.png) |
+| Coste anual con cada tarifa | Producción solar frente al consumo de cada hora |
+
 ## Qué incluye
 
 | Entregable | Dónde | Qué responde |
