@@ -1,0 +1,6 @@
+medida,ahorro_eur_anio,inversion_eur,nota,retorno_anios
+"Cambiar la luz a una tarifa fija (ejemplo: 0,14 €/kWh de energía)",191.0,0,"Compensa por debajo de 0,21 €/kWh. Alternativa: PVPC, 116 €/año.",0.0
+Pasar el gas a la TUR.1,30.0,0,Trámite con una comercializadora de referencia. Sin permanencia.,0.0
+Programar lavadora y lavavajillas en horas valle (25 % del consumo punta),15.0,0,"Ahorro pequeño: con tarifa fija, valle y punta cuestan parecido.",0.0
+Reducir 20 W el consumo base (aparatos en espera),38.0,15,Enchufe medidor y regleta con interruptor. Estimación: depende de lo que se encuentre.,0.4
+Kit solar de balcón de 800 W orientado al sur,103.0,800,Necesita permiso del casero y de la comunidad. Precio orientativo.,7.8

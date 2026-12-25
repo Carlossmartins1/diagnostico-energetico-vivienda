@@ -1,0 +1,10 @@
+escenario,instalacion,precio_luz,produccion_kwh,autoconsumo_kwh,autoconsumo_pct,cubre_consumo_pct,coste_eur,ahorro_eur_anio,retorno_anios,van_eur,tir_pct
+balcon_sur,"Kit de balcón 800 W, orientación sur",Luz un 30 % más barata,896,445,50,20,800,112,7.1,796,12.2
+balcon_sur,"Kit de balcón 800 W, orientación sur",Precio actual,896,445,50,20,800,160,5.0,1481,18.9
+balcon_sur,"Kit de balcón 800 W, orientación sur",Luz un 20 % más cara,896,445,50,20,800,192,4.2,1937,23.2
+balcon_oeste,"Kit de balcón 800 W, orientación oeste",Luz un 30 % más barata,596,391,66,18,800,100,8.0,619,10.4
+balcon_oeste,"Kit de balcón 800 W, orientación oeste",Precio actual,596,391,66,18,800,142,5.6,1228,16.5
+balcon_oeste,"Kit de balcón 800 W, orientación oeste",Luz un 20 % más cara,596,391,66,18,800,171,4.7,1633,20.4
+tejado_sur,"Tejado 1,5 kWp, sur 30° (hipotético)",Luz un 30 % más barata,2475,739,30,34,2700,275,9.8,1846,8.5
+tejado_sur,"Tejado 1,5 kWp, sur 30° (hipotético)",Precio actual,2475,739,30,34,2700,354,7.6,3159,11.9
+tejado_sur,"Tejado 1,5 kWp, sur 30° (hipotético)",Luz un 20 % más cara,2475,739,30,34,2700,407,6.6,4033,14.1

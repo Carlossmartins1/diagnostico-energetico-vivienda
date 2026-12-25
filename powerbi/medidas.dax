@@ -1,0 +1,92 @@
+// =============================================================================================
+// Medidas DAX del modelo "Diagnóstico energético"
+// Cómo usarlas: ver powerbi/GUIA_POWERBI.md (paso 5). Crea una tabla vacía llamada _Medidas
+// (Inicio → Especificar datos → Cargar) y añade cada medida con "Nueva medida".
+// =============================================================================================
+
+// ---------- Consumo (hechos_consumo_horario) ----------
+Consumo kWh = SUM ( hechos_consumo_horario[kwh] )
+
+Días con datos = DISTINCTCOUNT ( hechos_consumo_horario[fecha] )
+
+Consumo kWh/día = DIVIDE ( [Consumo kWh], [Días con datos] )
+
+Consumo Wh medio por hora = DIVIDE ( [Consumo kWh], COUNTROWS ( hechos_consumo_horario ) ) * 1000
+
+% Consumo del periodo =
+DIVIDE ( [Consumo kWh], CALCULATE ( [Consumo kWh], ALL ( hechos_consumo_horario[periodo] ) ) )
+
+Consumo P1 kWh = CALCULATE ( [Consumo kWh], hechos_consumo_horario[periodo] = "P1" )
+Consumo P2 kWh = CALCULATE ( [Consumo kWh], hechos_consumo_horario[periodo] = "P2" )
+Consumo P3 kWh = CALCULATE ( [Consumo kWh], hechos_consumo_horario[periodo] = "P3" )
+
+// Consumo base: mediana del mínimo de cada noche entre las 2 y las 6 h (en W)
+Consumo base W =
+VAR MinimosNoche =
+    ADDCOLUMNS (
+        VALUES ( hechos_consumo_horario[fecha] ),
+        "min_kwh",
+            CALCULATE (
+                MIN ( hechos_consumo_horario[kwh] ),
+                hechos_consumo_horario[hora] >= 2,
+                hechos_consumo_horario[hora] <= 5
+            )
+    )
+RETURN
+    MEDIANX ( MinimosNoche, [min_kwh] ) * 1000
+
+% Consumo base = DIVIDE ( [Consumo base W] / 1000 * 24 * [Días con datos], [Consumo kWh] )
+
+// ---------- Precios y PVPC ----------
+Coste PVPC energía € = SUM ( hechos_consumo_horario[coste_pvpc_eur] )
+
+Precio PVPC medio €/kWh = DIVIDE ( [Coste PVPC energía €], [Consumo kWh] )
+
+Precio OMIE ponderado €/kWh =
+DIVIDE (
+    SUMX ( hechos_consumo_horario, hechos_consumo_horario[kwh] * hechos_consumo_horario[precio_omie_eur_kwh] ),
+    [Consumo kWh]
+)
+
+// ---------- Facturas de luz ----------
+Total luz € = SUM ( facturas_luz[total_eur] )
+kWh facturados = SUM ( facturas_luz[kwh_total] )
+Días facturados luz = SUM ( facturas_luz[dias] )
+Luz € al año = DIVIDE ( [Total luz €], [Días facturados luz] ) * 365
+Coste total €/kWh = DIVIDE ( [Total luz €], [kWh facturados] )
+Precio energía €/kWh = DIVIDE ( SUM ( facturas_luz[energia_eur] ), [kWh facturados] )
+% Parte fija luz =
+DIVIDE (
+    SUM ( facturas_luz[potencia_eur] ) + SUM ( facturas_luz[contador_eur] ),
+    SUM ( facturas_luz[potencia_eur] ) + SUM ( facturas_luz[contador_eur] ) + SUM ( facturas_luz[energia_eur] ) + SUM ( facturas_luz[peajes_cargos_eur] )
+)
+Importe concepto € = SUM ( facturas_luz_conceptos[eur] )
+
+// ---------- Facturas de gas ----------
+Total gas € = SUM ( facturas_gas[total_eur] )
+Gas € al año = DIVIDE ( [Total gas €] - SUM ( facturas_gas[cargos_puntuales_eur] ) * 1.21, SUM ( facturas_gas[dias] ) ) * 365
+Coste gas €/kWh = DIVIDE ( [Total gas €], SUM ( facturas_gas[kwh] ) )
+Ahorro gas TUR € = SUM ( gas_tur[actual] ) - SUM ( gas_tur[tur] )
+
+// ---------- Potencia ----------
+Potencia máxima kW = MAX ( potencias_max[kw_max] )
+Potencia contratada kW = MAX ( potencias_max[kw_contratada] )
+Meses por encima de la contratada =
+COUNTROWS ( FILTER ( potencias_max, potencias_max[kw_max] > potencias_max[kw_contratada] ) )
+
+// ---------- Tarifas, medidas y autoconsumo ----------
+Coste tarifa €/año = SUM ( tarifas_escenarios[eur_anio] )
+Ahorro tarifa €/año = SUM ( tarifas_escenarios[ahorro_eur_anio] )
+Ahorro medida €/año = SUM ( medidas[ahorro_eur_anio] )
+Ahorro sin inversión €/año = CALCULATE ( [Ahorro medida €/año], medidas[inversion_eur] = 0 )
+Margen comercializadora €/kWh = AVERAGE ( indexada_vs_omie[margen_eur_kwh] )
+
+Solar producción kWh = SUM ( solar_escenarios[produccion_kwh] )
+Solar ahorro €/año = SUM ( solar_escenarios[ahorro_eur_anio] )
+Solar retorno años = AVERAGE ( solar_escenarios[retorno_anios] )
+Solar autoconsumo % = AVERAGE ( solar_escenarios[autoconsumo_pct] ) / 100
+
+// ---------- KPI de texto para tarjetas ----------
+KPI umbral tarifa fija =
+"Una tarifa fija compensa por debajo de "
+    & FORMAT ( LOOKUPVALUE ( kpis[valor], kpis[indicador], "umbral_fija_eur_kwh" ), "0.000" ) & " €/kWh"

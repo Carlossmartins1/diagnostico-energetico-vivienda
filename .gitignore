@@ -1,0 +1,25 @@
+# Datos reales y todo lo que se genera a partir de ellos: nunca se suben
+data/real_local/
+informe/figuras/
+informe/notebooks_real/
+informe/informe_diagnostico.html
+informe/informe_diagnostico.pdf
+powerbi/*.pbix
+!powerbi/diagnostico_energetico_ejemplo.pbix
+
+# Exportaciones HTML de los notebooks (se regeneran con ./ejecutar.sh)
+notebooks/*.html
+
+# Entorno
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+.DS_Store
+
+# El HTML del informe enlaza imágenes con rutas locales: se publica solo el PDF
+informe/*.html
+
+# Documentos con datos reales para uso personal
+RESUMEN_PROYECTO.pdf
+powerbi_windows.zip

@@ -1,0 +1,19 @@
+{
+  "name": "Diagnóstico energético",
+  "dataColors": ["#2a6f97", "#f4a259", "#2a9d8f", "#bc4b51", "#8d99ae", "#ffd166", "#6a4c93", "#0f2b3a"],
+  "background": "#FFFFFF",
+  "foreground": "#1d2a33",
+  "tableAccent": "#2a6f97",
+  "good": "#2a9d8f",
+  "neutral": "#ffd166",
+  "bad": "#bc4b51",
+  "maximum": "#bc4b51",
+  "center": "#ffd166",
+  "minimum": "#fff7e0",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#0f2b3a"},
+    "header": {"fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#0f2b3a"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#3b4a54"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#0f2b3a"}
+  }
+}

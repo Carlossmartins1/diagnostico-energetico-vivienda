@@ -1,0 +1,37 @@
+{
+  "facturas": {
+    "luz_eur_anio": 613,
+    "luz_kwh_anio": 2188,
+    "gas_eur_anio": 183,
+    "gas_kwh_anio": 1791,
+    "potencia_kw": 3.3,
+    "precio_energia_primera": 0.044,
+    "precio_energia_ultima": 0.241
+  },
+  "consumo": {
+    "dias": 323,
+    "kwh_dia": 5.97,
+    "base_w": 77,
+    "base_eur_anio": 234,
+    "base_pct": 31,
+    "eur_por_10w": 30,
+    "reparto_pct": {
+      "P1": 23.0,
+      "P2": 31.1,
+      "P3": 45.9
+    },
+    "kwh_p1_anio": 501.74843653250775
+  },
+  "precio_periodo": {
+    "P1": 0.437,
+    "P2": 0.34,
+    "P3": 0.31
+  },
+  "umbral_fija_eur_kwh": 0.209,
+  "precio_periodo_fija": {
+    "P1": 0.302,
+    "P2": 0.215,
+    "P3": 0.182
+  },
+  "ahorro_sin_inversion_eur_anio": 236
+}
