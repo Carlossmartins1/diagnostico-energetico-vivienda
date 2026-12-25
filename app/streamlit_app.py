@@ -40,6 +40,9 @@ luz, gas, curva = r["luz"], r["gas"], r["curva"]
 st.title("⚡ Diagnóstico energético de una vivienda")
 st.caption(f"Datos: `{os.environ.get('DIAG_DATOS', 'real_local')}` · {c['dias']} días de curva horaria · "
            f"{len(luz)} facturas de luz y {len(gas)} de gas")
+if os.environ.get("DIAG_DATOS") == "sintetico":
+    st.info("Demo con datos sintéticos: misma estructura que un caso real, pero las cifras no son de ninguna vivienda. "
+            "Código en [GitHub](https://github.com/Carlossmartins1/diagnostico-energetico-vivienda).")
 
 k1, k2, k3, k4 = st.columns(4)
 k1.metric("Luz al año", eur(f["luz_eur_anio"]), f"{f['luz_kwh_anio']} kWh", delta_color="off")
